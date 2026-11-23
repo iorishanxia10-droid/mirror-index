@@ -3232,6 +3232,38 @@ window.IDENTITY_DATA = [
     "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%83%9B%E3%83%B3%E3%83%AB/S%E7%A4%BE%E3%83%81%E3%83%A5%E3%83%8E%E3%83%83%E3%82%AF%E3%83%B3"
   },
   {
+    "id": "10616",
+    "code": "0616",
+    "name": "東部センク協会3課",
+    "sinner": "ホンル",
+    "date": "26/08/20",
+    "keywords": [
+      "火傷",
+      "呼吸"
+    ],
+    "physical": [
+      "貫"
+    ],
+    "affinities": {
+      "憤怒": 2,
+      "憂鬱": 3,
+      "傲慢": 1
+    },
+    "s3": "傲慢",
+    "affiliations": [
+      "センク協会"
+    ],
+    "support": {
+      "name": "退路を融かしておきますね",
+      "effect": "速度が最も高い味方が火傷または特殊火傷を保有した敵にマッチ勝利時、次のターンに束縛1を付与(1ターンにつき1回)\n-対象の火傷回数が4以下なら、追加でこのターンに対象の火傷回数が1増加\n-対象の火傷回数が5以上なら、追加でこのターンに火傷3を付与",
+      "condition": "共鳴",
+      "requirements": {
+        "憤怒": 3
+      }
+    },
+    "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%83%9B%E3%83%B3%E3%83%AB/%E6%9D%B1%E9%83%A8%E3%82%BB%E3%83%B3%E3%82%AF%E5%8D%94%E4%BC%9A3%E8%AA%B2"
+  },
+  {
     "id": "10701",
     "code": "0701",
     "name": "LCB囚人",
