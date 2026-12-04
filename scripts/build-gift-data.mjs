@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 // ギフト・合成・パックは Eldritch Tools、日本語名と効果は LimbusCompany攻略 Wiki から取得して data.js を作り直す。
 // 使い方: node scripts/build-gift-data.mjs [gifts.json] [md_theme_packs.json] [wiki.html]
-const ASSETS = "https://raw.githubusercontent.com/eldritchtools/limbus-assets/main/data";
+const ASSETS = "https://limbus-assets.eldritchtools.com/data";
 const WIKI_URL = "https://wikiwiki.jp/lcbwiki/" + encodeURIComponent("鏡ダンジョン") + "/" + encodeURIComponent("E.G.Oギフト");
 
 async function source(path, url) {

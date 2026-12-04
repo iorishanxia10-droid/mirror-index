@@ -1414,7 +1414,7 @@ window.IDENTITY_DATA = [
   {
     "id": "10303",
     "code": "0303",
-    "name": "南部シ協会5課",
+    "name": "南部シ協会5課部長",
     "sinner": "ドンキホーテ",
     "date": "23/02/27",
     "keywords": [
@@ -1440,7 +1440,7 @@ window.IDENTITY_DATA = [
         "憤怒": 5
       }
     },
-    "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%83%89%E3%83%B3%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86/%E5%8D%97%E9%83%A8%E3%82%B7%E5%8D%94%E4%BC%9A5%E8%AA%B2"
+    "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%83%89%E3%83%B3%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86/%E5%8D%97%E9%83%A8%E3%82%B7%E5%8D%94%E4%BC%9A5%E8%AA%B2%E9%83%A8%E9%95%B7"
   },
   {
     "id": "10304",

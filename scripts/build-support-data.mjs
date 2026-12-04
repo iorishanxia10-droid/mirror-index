@@ -2,8 +2,8 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const PASSIVE_URL = "https://wikiwiki.jp/lcbwiki/%E4%B8%80%E8%A6%A7%E8%A1%A8/%E3%83%91%E3%83%83%E3%82%B7%E3%83%96%E3%82%B9%E3%82%AD%E3%83%AB";
 const IDENTITY_URL = "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC%E3%83%BBEGO%E4%B8%80%E8%A6%A7/%E5%AF%BE%E5%BF%9C%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89/%E9%8F%A1%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E5%9F%BA%E6%BA%96";
-const ASSET_IDENTITY_URL = "https://raw.githubusercontent.com/eldritchtools/limbus-assets/main/data/identities.json";
-const ASSET_PASSIVE_URL = "https://raw.githubusercontent.com/eldritchtools/limbus-assets/main/data/passives.json";
+const ASSET_IDENTITY_URL = "https://limbus-assets.eldritchtools.com/data/identities.json";
+const ASSET_PASSIVE_URL = "https://limbus-assets.eldritchtools.com/data/passives.json";
 const sins = ["憤怒", "色欲", "怠惰", "暴食", "憂鬱", "傲慢", "嫉妬"];
 const sinNames = { wrath: "憤怒", lust: "色欲", sloth: "怠惰", gluttony: "暴食", gloom: "憂鬱", pride: "傲慢", envy: "嫉妬" };
 const keywords = ["火傷", "出血", "振動", "破裂", "沈潜", "呼吸", "充電"];
