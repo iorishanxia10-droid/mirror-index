@@ -19,18 +19,23 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.update.outputs.ok }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # ponytail: 取得失敗時は前回データのまま公開する。失敗が続くならActionsのログを見る
+      # 取得に失敗しても前回データのまま公開し、最後の Report ステップで失敗扱いにして気づけるようにする
       - name: Update data
+        id: update
         if: github.event_name != 'push'
         run: |
-          node scripts/build-gift-data.mjs || git checkout data.js
-          node scripts/build-support-data.mjs || git checkout support-data.js
-          if ! (node test-data.js && node test-support.js); then git checkout data.js support-data.js; fi
+          ok=true
+          node scripts/build-gift-data.mjs || { git checkout data.js; ok=false; }
+          node scripts/build-support-data.mjs || { git checkout support-data.js; ok=false; }
+          if ! (node test-data.js && node test-support.js); then git checkout data.js support-data.js; ok=false; fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
       - name: Commit data
         if: github.event_name != 'push'
         run: |
@@ -60,3 +65,8 @@ jobs:
       - id: retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      - name: Report data update failure
+        if: needs.build.outputs.ok == 'false'
+        run: |
+          echo "::error::データ取得かテストに失敗したので前回データのまま公開しました。Update data のログを確認してください"
+          exit 1
