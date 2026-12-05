@@ -1,5 +1,68 @@
 window.IDENTITY_DATA = [
   {
+    "id": "11217",
+    "code": "1217",
+    "name": "オートクチュール:: ル・ルージュ B2F糸玉の巣",
+    "sinner": "グレゴール",
+    "date": "26/11/26",
+    "keywords": [
+      "出血",
+      "充電"
+    ],
+    "physical": [
+      "貫"
+    ],
+    "affinities": {
+      "色欲": 3,
+      "暴食": 3
+    },
+    "s3": "色欲",
+    "affiliations": [
+      "シーシュポス"
+    ],
+    "support": {
+      "name": "Darning",
+      "effect": "Combat Start: Apply 1 [RougeGregAutoHeal] on 1 ally that has the lowest current HP percentage",
+      "condition": "共鳴",
+      "requirements": {
+        "色欲": 4
+      }
+    },
+    "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%82%B0%E3%83%AC%E3%82%B4%E3%83%BC%E3%83%AB/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AB%3A%3A%20%E3%83%AB%E3%83%BB%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5%20B2F%E7%B3%B8%E7%8E%89%E3%81%AE%E5%B7%A3"
+  },
+  {
+    "id": "10117",
+    "code": "0117",
+    "name": "オートクチュール:: ル・ノワール B3F乾燥場",
+    "sinner": "イサン",
+    "date": "26/11/26",
+    "keywords": [
+      "振動",
+      "充電"
+    ],
+    "physical": [
+      "打"
+    ],
+    "affinities": {
+      "怠惰": 1,
+      "暴食": 3,
+      "憂鬱": 2
+    },
+    "s3": "怠惰",
+    "affiliations": [
+      "シーシュポス"
+    ],
+    "support": {
+      "name": "The Difference Between a Rule and a Law",
+      "effect": "Combat End: 1 allied [PersonalityCharge] that has the lowest [Charge] Count gains +1 [Charge] Count (if the said ally is a \"Sisyphe\" Identity, it gains +2 [Charge] Count instead)\n- Does not interact with Unique [Charge] that has fixed Potency",
+      "condition": "共鳴",
+      "requirements": {
+        "嫉妬": 3
+      }
+    },
+    "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%82%A4%E3%82%B5%E3%83%B3/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AB%3A%3A%20%E3%83%AB%E3%83%BB%E3%83%8E%E3%83%AF%E3%83%BC%E3%83%AB%20B3F%E4%B9%BE%E7%87%A5%E5%A0%B4"
+  },
+  {
     "id": "11116",
     "code": "1116",
     "name": "楔事務所代表",
