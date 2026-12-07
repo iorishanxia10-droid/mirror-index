@@ -17,14 +17,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      ok: ${{ steps.update.outputs.ok }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # 取得に失敗しても前回データのまま公開し、最後の Report ステップで失敗扱いにして気づけるようにする
@@ -45,14 +44,29 @@ jobs:
           git add data.js support-data.js
           git diff --cached --quiet || git commit -m "Update data $(date +%F)" && git push
       - run: node scripts/sync-public.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public/tool
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      # アップロード直後は成果物が見つからないことがあるので、失敗したら30秒待って1回だけやり直す
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
       - name: Report data update failure
-        if: steps.update.outputs.ok == 'false'
+        if: needs.build.outputs.ok == 'false'
         run: |
           echo "::error::データ取得かテストに失敗したので前回データのまま公開しました。Update data のログを確認してください"
           exit 1
