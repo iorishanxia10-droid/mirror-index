@@ -12,9 +12,11 @@ if (!html.includes('id="giftPreviewDialog"') || !app.includes('addGiftCardIntera
 
 if (Object.keys(gifts).length < 300) throw new Error("ギフトデータが不足しています");
 if (Object.keys(packs).length < 40) throw new Error("パックデータが不足しています");
+// Wiki に日本語名が載る前の新ギフトは英語名のまま通す。大量に英語のままなら Wiki の読み取りが壊れているので止める
+const englishOnly = [];
 for (const [id, gift] of Object.entries(gifts)) {
   if (!gift.names?.[0] || !gift.enName || !gift.effect || !gift.imageKey || !gift.keyword || !gift.tier) throw new Error(`必須項目不足: ${id}`);
-  if (gift.names[0] === gift.enName) throw new Error(`日本語名不足: ${id}`);
+  if (gift.names[0] === gift.enName) englishOnly.push(id);
   for (const recipe of gift.recipes || []) for (const material of recipe) {
     if (!gifts[material]) throw new Error(`不明な合成素材: ${id} <- ${material}`);
   }
@@ -22,6 +24,8 @@ for (const [id, gift] of Object.entries(gifts)) {
     if (!packs[pack]) throw new Error(`不明なパック: ${id} <- ${pack}`);
   }
 }
+if (englishOnly.length > Object.keys(gifts).length * 0.1) throw new Error(`日本語名不足が多すぎます (${englishOnly.length}件)。Wiki の読み取りを確認してください`);
+if (englishOnly.length) console.warn(`::warning::日本語名が無く英語名のままのギフト ${englishOnly.length}件: ${englishOnly.join(", ")}`);
 function leavesFor(id, visiting = new Set()) {
   const gift = gifts[id];
   if (!gift.fusion || visiting.has(id)) return [id];
