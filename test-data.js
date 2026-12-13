@@ -12,9 +12,10 @@ if (!html.includes('id="giftPreviewDialog"') || !app.includes('addGiftCardIntera
 
 if (Object.keys(gifts).length < 300) throw new Error("ギフトデータが不足しています");
 if (Object.keys(packs).length < 40) throw new Error("パックデータが不足しています");
+const untranslated = [];
 for (const [id, gift] of Object.entries(gifts)) {
   if (!gift.names?.[0] || !gift.enName || !gift.effect || !gift.imageKey || !gift.keyword || !gift.tier) throw new Error(`必須項目不足: ${id}`);
-  if (gift.names[0] === gift.enName) throw new Error(`日本語名不足: ${id}`);
+  if (gift.names[0] === gift.enName) untranslated.push(id);
   for (const recipe of gift.recipes || []) for (const material of recipe) {
     if (!gifts[material]) throw new Error(`不明な合成素材: ${id} <- ${material}`);
   }
@@ -22,6 +23,9 @@ for (const [id, gift] of Object.entries(gifts)) {
     if (!packs[pack]) throw new Error(`不明なパック: ${id} <- ${pack}`);
   }
 }
+// Wiki 未掲載の新ギフトは英語のまま公開する。大量なら Wiki の形式変更を疑って止める
+if (untranslated.length > 50) throw new Error(`日本語名不足が多すぎます: ${untranslated.length}件`);
+if (untranslated.length) console.log(`英語のまま: ${untranslated.join(", ")}`);
 function leavesFor(id, visiting = new Set()) {
   const gift = gifts[id];
   if (!gift.fusion || visiting.has(id)) return [id];

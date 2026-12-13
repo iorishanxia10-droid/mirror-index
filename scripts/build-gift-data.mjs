@@ -58,7 +58,7 @@ for (const [id, gift] of Object.entries(eldritch)) {
   gifts[id] = {
     names: [ja?.name || enName],
     enName,
-    effect: ja?.effect || gift.descs.join("\n"),
+    effect: ja?.effect || (gift.search_desc || gift.descs.join("\n")).replace(/\n{2,}/g, "\n"),
     imageKey: gift.srcPath || enName,
     tier: gift.tier,
     keyword: gift.keyword,
