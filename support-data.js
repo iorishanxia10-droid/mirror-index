@@ -6292,5 +6292,69 @@ window.IDENTITY_DATA = [
       }
     },
     "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%82%B0%E3%83%AC%E3%82%B4%E3%83%BC%E3%83%AB/%E5%A4%9C%E6%98%8E%E4%BA%8B%E5%8B%99%E6%89%80%E4%BB%A3%E8%A1%A8"
+  },
+  {
+    "id": "10516",
+    "code": "0516",
+    "name": "Heishou Pack - Si Branch Adept",
+    "sinner": "ムルソー",
+    "date": "26/12/10",
+    "keywords": [
+      "呼吸",
+      "破裂"
+    ],
+    "physical": [
+      "斬"
+    ],
+    "affinities": {
+      "嫉妬": 3,
+      "暴食": 2,
+      "傲慢": 1
+    },
+    "s3": "傲慢",
+    "affiliations": [
+      "H社"
+    ],
+    "support": {
+      "name": "To Fell Your Enemies, Slay Their King [擒賊擒王]",
+      "effect": "Combat Start: The ally with the earliest Deployment order gains +2 呼吸 Count",
+      "condition": "共鳴",
+      "requirements": {
+        "暴食": 2
+      }
+    },
+    "wiki": "https://limbus.eldritchtools.com/identities/10516"
+  },
+  {
+    "id": "11018",
+    "code": "1018",
+    "name": "Night Drifter of the Drunken Palm",
+    "sinner": "シンクレア",
+    "date": "26/12/10",
+    "keywords": [
+      "呼吸",
+      "破裂"
+    ],
+    "physical": [
+      "斬"
+    ],
+    "affinities": {
+      "色欲": 3,
+      "暴食": 2,
+      "傲慢": 1
+    },
+    "s3": "傲慢",
+    "affiliations": [
+      "H社"
+    ],
+    "support": {
+      "name": "Plastered Training",
+      "effect": "The ally with the earliest Deployment Order deals +(missing HP percentage on self / 2)% damage using Base Attack Skills that inflict 破裂 Potency or 破裂 Count (max 20%, rounded down)",
+      "condition": "保有",
+      "requirements": {
+        "暴食": 5
+      }
+    },
+    "wiki": "https://limbus.eldritchtools.com/identities/11018"
   }
 ];

@@ -7,6 +7,10 @@ const ASSET_PASSIVE_URL = "https://limbus-assets.eldritchtools.com/data/passives
 const sins = ["憤怒", "色欲", "怠惰", "暴食", "憂鬱", "傲慢", "嫉妬"];
 const sinNames = { wrath: "憤怒", lust: "色欲", sloth: "怠惰", gluttony: "暴食", gloom: "憂鬱", pride: "傲慢", envy: "嫉妬" };
 const keywords = ["火傷", "出血", "振動", "破裂", "沈潜", "呼吸", "充電"];
+const sinnerNames = ["イサン", "ファウスト", "ドンキホーテ", "良秀", "ムルソー", "ホンル", "ヒースクリフ", "イシュメール", "ロージャ", "シンクレア", "ウーティス", "グレゴール"];
+const attackNames = { slash: "斬", pierce: "貫", blunt: "打" };
+const keywordNames = { Burn: "火傷", Bleed: "出血", Tremor: "振動", Rupture: "破裂", Sinking: "沈潜", Poise: "呼吸", Charge: "充電" };
+const tokenNames = { Combustion: "火傷", Laceration: "出血", Vibration: "振動", Burst: "破裂", Sinking: "沈潜", Breath: "呼吸", Charge: "充電" };
 const affiliationNames = ["蜘蛛の巣", "中指", "親指", "人差し指", "薬指", "小指", "剣契", "黒雲会", "ピークォド号", "夜明事務所", "炎拳事務所", "技術解放連合", "マルチクラック事務所", "センク協会", "シ協会", "セブン協会", "ディエーチ協会", "ツヴァイ協会", "リウ協会", "ヂェーヴィチ協会", "ぽんぽん派", "ユロージヴィ"];
 
 async function source(path, url) {
@@ -72,7 +76,7 @@ function assetSupport(id) {
   if (!passive) return null;
   return {
     name: passive.name,
-    effect: passive.desc,
+    effect: passive.desc.replace(/\[(\w+)\]/g, (token, name) => tokenNames[name] || token),
     condition: passive.condition?.type === "res" ? "共鳴" : "保有",
     requirements: Object.fromEntries((passive.condition?.requirement || []).map(({ type, value }) => [sinNames[type], value]))
   };
@@ -114,7 +118,48 @@ const identities = tableRows(identityHtml, 0, true).filter(row => /^\d{4}$/.test
   });
 });
 
-if (identities.length < 180) throw new Error(`人格データ不足: ${identities.length}`);
+// Wiki 未掲載の実装済み人格は Eldritch Tools の英語データで先に載せる。Wiki に載れば上の処理が優先される
+const wikiIdentities = [...identities];
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+// 所属は、同じタグを持つ掲載済み人格の全員に共通するものから選ぶ(例: H Corp. → H社)
+function assetAffiliations(tags = []) {
+  const found = tags.map(tag => {
+    const same = wikiIdentities.filter(identity => assetIdentities[identity.id]?.tags?.includes(tag));
+    const shared = same[0]?.affiliations.filter(name => same.every(identity => identity.affiliations.includes(name))) || [];
+    return { shared, count: same.length };
+  }).filter(item => item.shared.length).sort((a, b) => b.count - a.count);
+  return found[0]?.shared || ["所属不明"];
+}
+
+const english = [];
+for (const [id, asset] of Object.entries(assetIdentities)) {
+  if (asset.date > today || wikiIdentities.some(identity => identity.id === id)) continue;
+  const skills = asset.skillTypes.filter(skill => skill.num > 0);
+  const support = assetSupport(id);
+  const s3 = sinNames[skills.find(skill => skill.type.tier === 3)?.type.affinity];
+  if (!support || !s3) { console.log(`データ不足で見送り: ${id} ${asset.name}`); continue; }
+  const affinities = {};
+  for (const { num, type } of skills) if (sinNames[type.affinity]) affinities[sinNames[type.affinity]] = (affinities[sinNames[type.affinity]] || 0) + num;
+  identities.push({
+    id,
+    code: id.slice(1),
+    name: asset.name,
+    sinner: sinnerNames[asset.sinnerId - 1],
+    date: asset.date.slice(2).replaceAll("-", "/"),
+    keywords: (asset.skillKeywordList || []).map(name => keywordNames[name]).filter(Boolean),
+    physical: [...new Set(skills.map(skill => attackNames[skill.type.type]).filter(Boolean))],
+    affinities,
+    s3,
+    affiliations: assetAffiliations(asset.tags),
+    support,
+    wiki: `https://limbus.eldritchtools.com/identities/${id}`
+  });
+  english.push(`${id} ${asset.name}`);
+}
+if (english.length) console.log(`英語のまま: ${english.join(", ")}`);
+
+if (wikiIdentities.length < 180) throw new Error(`人格データ不足: ${identities.length}`);
 if (identities.filter(identity => identity.support).length < 180) throw new Error(`サポートパッシブデータが不足しています: ${identities.filter(identity => identity.support).length}/${identities.length} (${identities.filter(identity => !identity.support).map(identity => identity.code).join(",")})`);
 await writeFile("support-data.js", `window.IDENTITY_DATA = ${JSON.stringify(identities, null, 2)};\n`);
 console.log(`OK: ${identities.length} identities / ${identities.filter(identity => identity.support).length} support passives`);

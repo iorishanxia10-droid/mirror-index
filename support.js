@@ -109,7 +109,7 @@
         <p class="passive-name">${escape(candidate.support.name)} <span class="passive-condition">［${escape(candidate.support.condition)}：${requirements}］</span></p>
         <p class="passive-effect">${escape(candidate.support.effect)}</p>
         <div class="match-reasons">${reasons.map(reason => `<span class="match-reason">${escape(reason)}</span>`).join("")}</div>
-        <a class="wiki-link" href="${candidate.wiki}" target="_blank" rel="noreferrer">Wikiで人格を確認</a>
+        <a class="wiki-link" href="${candidate.wiki}" target="_blank" rel="noreferrer">${candidate.wiki.includes("wikiwiki.jp") ? "Wiki" : "Limbus Company Tools"}で人格を確認</a>
       </div>`;
     card.querySelector("img").onerror = event => event.currentTarget.hidden = true;
     return card;
