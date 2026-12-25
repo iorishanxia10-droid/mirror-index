@@ -6356,5 +6356,37 @@ window.IDENTITY_DATA = [
       }
     },
     "wiki": "https://wikiwiki.jp/lcbwiki/%E4%BA%BA%E6%A0%BC/%E3%82%B0%E3%83%AC%E3%82%B4%E3%83%BC%E3%83%AB/%E5%A4%9C%E6%98%8E%E4%BA%8B%E5%8B%99%E6%89%80%E4%BB%A3%E8%A1%A8"
+  },
+  {
+    "id": "10817",
+    "code": "0817",
+    "name": "Haute Couture:: Le Noir B2F Dyehouse",
+    "sinner": "イシュメール",
+    "date": "26/12/24",
+    "keywords": [
+      "充電",
+      "振動"
+    ],
+    "physical": [
+      "打"
+    ],
+    "affinities": {
+      "憤怒": 3,
+      "色欲": 2,
+      "怠惰": 1
+    },
+    "s3": "怠惰",
+    "affiliations": [
+      "シーシュポス"
+    ],
+    "support": {
+      "name": "Nailed Stitch",
+      "effect": "Combat End: Inflict 1 [Binding] next turn on 1 enemy with the highest max HP, among enemies that have 6 or more types of negative effect (in Focused Encounters, the Part)\n- If there are 3 or more allied <Le Noir> Identities on the field, select among enemies that have 4 or more types of negative effect instead",
+      "condition": "共鳴",
+      "requirements": {
+        "怠惰": 3
+      }
+    },
+    "wiki": "https://limbus.eldritchtools.com/identities/10817"
   }
 ];
