@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import vm from "node:vm";
+const context = { window: {} };
+for (const file of ["support-data.js", "schema-data.js"]) vm.runInNewContext(fs.readFileSync(file, "utf8"), context);
+const { SCHEMA_DATA: { costs, achievements }, IDENTITY_DATA: identities } = context.window;
+if (!Object.values(costs).every(cost => Number.isInteger(cost) && cost >= 0)) throw new Error("コストが数値ではありません");
+const noCost = identities.filter(identity => !(identity.id in costs));
+if (noCost.length > 10) throw new Error(`コスト不明の人格が多すぎます: ${noCost.length}`);
+const items = achievements.flatMap(category => category.items);
+for (const item of items) if (!item.text || !item.points.length || item.points.length !== item.values.length) throw new Error(`アチーブメント不備: ${item.en}`);
+console.log(`OK: schema ${Object.keys(costs).length} costs (不明 ${noCost.length}) / ${items.length} achievements`);

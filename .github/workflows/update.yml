@@ -35,14 +35,15 @@ jobs:
           ok=true
           node scripts/build-gift-data.mjs || { git checkout data.js; ok=false; }
           node scripts/build-support-data.mjs || { git checkout support-data.js; ok=false; }
-          if ! (node test-data.js && node test-support.js); then git checkout data.js support-data.js; ok=false; fi
+          node scripts/build-schema-data.mjs || { git checkout schema-data.js; ok=false; }
+          if ! (node test-data.js && node test-support.js && node test-schema.js); then git checkout data.js support-data.js schema-data.js; ok=false; fi
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
       - name: Commit data
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js support-data.js
+          git add data.js support-data.js schema-data.js
           git diff --cached --quiet || git commit -m "Update data $(date +%F)" && git push
       - run: node scripts/sync-public.mjs
       - uses: actions/configure-pages@v5

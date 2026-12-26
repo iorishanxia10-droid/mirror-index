@@ -122,6 +122,7 @@
     $("giftTool").hidden = $("giftMobileNav").hidden = tool !== "gift";
     $("supportTool").hidden = tool !== "support";
     $("starTool").hidden = tool !== "star";
+    $("schemaTool").hidden = tool !== "schema";
     document.querySelectorAll(".tool-tab").forEach(tab => {
       tab.classList.toggle("active", tab === button);
       tab.setAttribute("aria-pressed", String(tab === button));

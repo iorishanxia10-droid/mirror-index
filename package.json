@@ -8,9 +8,10 @@
     "dev": "vinext dev",
     "prebuild": "node scripts/sync-public.mjs",
     "build": "vinext build",
-    "test:data": "node test-data.js && node test-support.js && node test-starlight.js",
+    "test:data": "node test-data.js && node test-support.js && node test-starlight.js && node test-schema.js",
     "update:gifts": "node scripts/build-gift-data.mjs",
-    "update:supports": "node scripts/build-support-data.mjs"
+    "update:supports": "node scripts/build-support-data.mjs",
+    "update:schema": "node scripts/build-schema-data.mjs"
   },
   "dependencies": {
     "next": "16.2.6",

@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261214-1">
+  <link rel="stylesheet" href="styles.css?v=20261226-1">
 </head>
 <body>
   <header class="topbar">
@@ -48,6 +48,7 @@
       <button class="tool-tab active" type="button" data-tool="gift" aria-pressed="true">E.G.Oギフト</button>
       <button class="tool-tab" type="button" data-tool="support" aria-pressed="false">単騎サポート</button>
       <button class="tool-tab" type="button" data-tool="star" aria-pressed="false">星明かり</button>
+      <button class="tool-tab" type="button" data-tool="schema" aria-pressed="false">スキーマ構築</button>
     </nav>
 
     <section id="giftTool" class="workspace" aria-label="E.G.Oギフト選択ツール">
@@ -218,6 +219,30 @@
       </section>
     </section>
 
+    <section id="schemaTool" class="support-tool" aria-label="スキーマ構築の人格コストとアチーブメント" hidden>
+      <aside class="support-picker">
+        <div class="section-head">
+          <div><span class="step">C</span><h2>人格のコスト</h2></div>
+        </div>
+        <p class="support-intro">コストの低い順です。初期編成の4人は、手動編成なら合計6コスト、自動編成なら10コスト（前回の進行度で最大12）まで組めます。</p>
+        <label class="search-box"><span class="sr-only">人格名・キーワード・所属で検索</span><span aria-hidden="true">⌕</span><input id="schemaSearch" type="search" autocomplete="off" placeholder="人格名・キーワード・所属で検索"></label>
+        <div class="compact-filters">
+          <label><span>囚人</span><select id="schemaSinner"><option value="">すべて</option></select></label>
+          <label><span>コスト</span><select id="schemaCost"><option value="">すべて</option></select></label>
+        </div>
+        <div class="result-meta"><span id="schemaCount" aria-live="polite"></span></div>
+        <ul id="schemaIdentities" class="schema-list"></ul>
+      </aside>
+
+      <section class="support-results" aria-labelledby="schemaTitle">
+        <div class="section-head">
+          <div><span class="step">A</span><h2 id="schemaTitle">アチーブメント</h2></div>
+        </div>
+        <p class="gift-recommendation-note">日本語は英語版からの独自訳で、ゲーム内の表記とは異なることがあります。ptは「1 / 5 / 10」のように段階があるとき、各段階でもらえる量です。</p>
+        <div id="schemaAchievements" class="schema-achievements"></div>
+      </section>
+    </section>
+
     <footer>
       <p>非公式ファンツール。Project Moon および Limbus Company 公式とは関係ありません。</p>
       <p>データ: <a href="https://wikiwiki.jp/lcbwiki/一覧表/パッシブスキル" target="_blank" rel="noreferrer">LimbusCompany攻略 Wiki</a> / <a href="https://limbus.eldritchtools.com" target="_blank" rel="noreferrer">Limbus Company Tools</a>（2026-10-07取得）</p>
@@ -247,12 +272,14 @@
     <p id="giftPreviewEffect" class="gift-preview-effect"></p>
   </dialog>
 
-  <script src="data.js?v=20261214-1"></script>
-  <script src="gift-overrides.js?v=20261214-1"></script>
-  <script src="support-data.js?v=20261214-1"></script>
-  <script src="support-ranking.js?v=20261214-1"></script>
-  <script src="app.js?v=20261214-1"></script>
-  <script src="starlight.js?v=20261214-1"></script>
-  <script src="support.js?v=20261214-1"></script>
+  <script src="data.js?v=20261226-1"></script>
+  <script src="gift-overrides.js?v=20261226-1"></script>
+  <script src="support-data.js?v=20261226-1"></script>
+  <script src="support-ranking.js?v=20261226-1"></script>
+  <script src="app.js?v=20261226-1"></script>
+  <script src="starlight.js?v=20261226-1"></script>
+  <script src="schema-data.js?v=20261226-1"></script>
+  <script src="schema.js?v=20261226-1"></script>
+  <script src="support.js?v=20261226-1"></script>
 </body>
 </html>
