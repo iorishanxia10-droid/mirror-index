@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261226-3">
+  <link rel="stylesheet" href="styles.css?v=20261226-4">
 </head>
 <body>
   <header class="topbar">
@@ -209,6 +209,14 @@
       </section>
     </section>
 
+    <section id="newTool" class="support-results" aria-labelledby="newTitle" hidden>
+      <div class="section-head">
+        <div><span class="step">N</span><h2 id="newTitle">新着</h2></div>
+      </div>
+      <p class="support-intro">直近3週間に追加された人格とギフトです。人格は実装日、ギフトはこのサイトに載った日で並べています。ギフトはタップで効果を確認できます。</p>
+      <div id="newList" class="schema-list"></div>
+    </section>
+
     <section id="costTool" class="support-results" aria-labelledby="costTitle" hidden>
         <div class="section-head">
           <div><span class="step">C</span><h2 id="costTitle">スキーマ構築の人格コスト</h2></div>
@@ -252,6 +260,7 @@
     <h2 id="settingsTitle" class="settings-title">設定</h2>
     <p class="filter-label">表示する画面</p>
     <nav class="tool-tabs" aria-label="表示する画面">
+      <button class="tool-tab" type="button" data-tool="new">新着</button>
       <button class="tool-tab" type="button" data-tool="gift">E.G.Oギフト</button>
       <button class="tool-tab" type="button" data-tool="support">単騎サポート</button>
       <button class="tool-tab" type="button" data-tool="star">星明かり</button>
@@ -280,14 +289,14 @@
     <p id="giftPreviewEffect" class="gift-preview-effect"></p>
   </dialog>
 
-  <script src="data.js?v=20261226-3"></script>
-  <script src="gift-overrides.js?v=20261226-3"></script>
-  <script src="support-data.js?v=20261226-3"></script>
-  <script src="support-ranking.js?v=20261226-3"></script>
-  <script src="app.js?v=20261226-3"></script>
-  <script src="starlight.js?v=20261226-3"></script>
-  <script src="schema-data.js?v=20261226-3"></script>
-  <script src="schema.js?v=20261226-3"></script>
-  <script src="support.js?v=20261226-3"></script>
+  <script src="data.js?v=20261226-4"></script>
+  <script src="gift-overrides.js?v=20261226-4"></script>
+  <script src="support-data.js?v=20261226-4"></script>
+  <script src="support-ranking.js?v=20261226-4"></script>
+  <script src="app.js?v=20261226-4"></script>
+  <script src="starlight.js?v=20261226-4"></script>
+  <script src="schema-data.js?v=20261226-4"></script>
+  <script src="schema.js?v=20261226-4"></script>
+  <script src="support.js?v=20261226-4"></script>
 </body>
 </html>

@@ -54,6 +54,10 @@ const previous = { window: {} };
 new Function("window", await readFile("data.js", "utf8").catch(() => ""))(previous.window);
 const old = previous.window.GIFT_DATA || {};
 
+// 前回の data.js に無かったギフトには、見つけた日(JST)を追加日として残す
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const hasOld = Object.keys(old).length > 0;
+
 const gifts = {};
 const missing = [];
 for (const [id, gift] of Object.entries(eldritch)) {
@@ -69,7 +73,8 @@ for (const [id, gift] of Object.entries(eldritch)) {
     tier: gift.tier,
     keyword: gift.keyword,
     ...(gift.fusion && { fusion: true, recipes: gift.recipes }),
-    ...(gift.exclusiveTo?.length && { exclusiveTo: gift.exclusiveTo })
+    ...(gift.exclusiveTo?.length && { exclusiveTo: gift.exclusiveTo }),
+    ...(old[id]?.added ? { added: old[id].added } : hasOld && !old[id] && { added: today })
   };
 }
 

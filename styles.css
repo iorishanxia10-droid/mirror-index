@@ -303,3 +303,5 @@ footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4r
 .schema-achievements small { color: var(--muted); font-size: .68rem; }
 .schema-achievements li > strong { color: var(--gold); white-space: nowrap; }
 .schema-achievements li > strong span { margin-left: .15rem; font-size: .66rem; }
+.new-badge, .schema-list li .new-badge { justify-self: start; display: inline-block; padding: .05rem .3rem; border-radius: 2px; color: #fff; background: #b23f36; font: 700 .6rem Consolas, monospace; letter-spacing: .05em; }
+.schema-list li button { width: 100%; padding: 0; border: 0; color: inherit; background: none; cursor: pointer; font: inherit; text-align: left; }

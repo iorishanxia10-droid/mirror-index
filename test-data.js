@@ -36,4 +36,5 @@ const sootheMaterials = leavesFor("9088");
 if (!sootheMaterials.includes("9003") || !sootheMaterials.includes("9101")) {
   throw new Error("再帰的な基礎素材展開に失敗しました");
 }
+if (Object.values(gifts).some(gift => gift.added && !/^\d{4}-\d{2}-\d{2}$/.test(gift.added))) throw new Error("ギフトの追加日が不正です");
 console.log(`OK: ${Object.keys(gifts).length} gifts / ${Object.values(gifts).filter(g => g.fusion).length} fusions / ${Object.keys(packs).length} packs`);

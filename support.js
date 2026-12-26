@@ -27,7 +27,7 @@
     const options = identities.filter(identity => identity.sinner === sinner).sort((a, b) => b.date.localeCompare(a.date)).map(identity => {
       const option = document.createElement("option");
       option.value = identity.id;
-      option.textContent = identity.name;
+      option.textContent = `${window.MIRROR_INDEX.isNew(identity.date) ? "【NEW】" : ""}${identity.name}`;
       return option;
     });
     const placeholder = document.createElement("option");
@@ -118,7 +118,7 @@
   $("soloSinner").onchange = chooseSinner;
   $("soloIdentity").onchange = event => render(identities.find(identity => identity.id === event.target.value));
 
-  const tools = ["gift", "support", "star", "cost", "achievement"];
+  const tools = ["new", "gift", "support", "star", "cost", "achievement"];
   function showTool(tool) {
     if (!tools.includes(tool)) tool = "gift";
     tools.forEach(name => $(`${name}Tool`).hidden = name !== tool);

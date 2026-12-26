@@ -22,7 +22,7 @@
       const cost = identity.cost ?? "不明";
       groups.set(cost, [...(groups.get(cost) || []), identity]);
     }
-    $("schemaIdentities").innerHTML = [...groups].map(([cost, members]) => `<section><h3>コスト <strong>${cost}</strong><span>${members.length}人格</span></h3><ul>${members.map(identity => `<li><img src="https://limbus-assets.eldritchtools.com/assets/identities/${identity.id}_gacksung_profile.webp" alt="" loading="lazy"><strong>${escape(identity.name)}</strong><span>${escape(identity.sinner)}</span></li>`).join("")}</ul></section>`).join("");
+    $("schemaIdentities").innerHTML = [...groups].map(([cost, members]) => `<section><h3>コスト <strong>${cost}</strong><span>${members.length}人格</span></h3><ul>${members.map(identity => `<li><img src="https://limbus-assets.eldritchtools.com/assets/identities/${identity.id}_gacksung_profile.webp" alt="" loading="lazy">${window.MIRROR_INDEX.isNew(identity.date) ? '<span class="new-badge">NEW</span>' : ""}<strong>${escape(identity.name)}</strong><span>${escape(identity.sinner)}</span></li>`).join("")}</ul></section>`).join("");
   }
 
   $("schemaAchievements").innerHTML = achievements.map(({ name, items }) => {

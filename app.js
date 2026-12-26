@@ -21,6 +21,36 @@
   const packNames = ids => (ids || []).map(id => packs[id]?.name || id);
   const isGeneral = gift => !gift.fusion && !gift.exclusiveTo?.length;
 
+  // 人格は "26/12/24"、ギフトは "2026-12-25" 形式
+  const isoDate = date => (date || "").replace(/^(\d\d)\//, "20$1/").replaceAll("/", "-");
+  const isNew = date => Boolean(date) && Date.now() - Date.parse(isoDate(date)) < 21 * 864e5;
+
+  function renderNew() {
+    const entries = [
+      ...window.IDENTITY_DATA.map(identity => ({ date: identity.date, name: identity.name, sub: identity.sinner, image: `https://limbus-assets.eldritchtools.com/assets/identities/${identity.id}_gacksung_profile.webp` })),
+      ...giftList.map(gift => ({ date: gift.added, name: gift.names[0], sub: `${label(gift)} · ${roman[gift.tier] || gift.tier}`, image: giftImage(gift), gift }))
+    ].filter(entry => isNew(entry.date)).map(entry => ({ ...entry, date: isoDate(entry.date), kind: entry.gift ? "ギフト" : "人格" }))
+      .sort((a, b) => b.date.localeCompare(a.date) || b.kind.localeCompare(a.kind));
+    const groups = new Map();
+    for (const entry of entries) {
+      const title = `${entry.date.replaceAll("-", "/")} ${entry.kind}`;
+      groups.set(title, [...(groups.get(title) || []), entry]);
+    }
+    $("newList").replaceChildren(...[...groups].map(([title, members]) => {
+      const section = document.createElement("section");
+      section.innerHTML = `<h3>${title}<span>${members.length}件</span></h3><ul></ul>`;
+      section.querySelector("ul").append(...members.map(({ name, sub, image, gift }) => {
+        const item = document.createElement("li");
+        const body = gift ? item.appendChild(document.createElement("button")) : item;
+        body.innerHTML = `<img src="${image}" alt="" loading="lazy"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(sub)}</span>`;
+        if (gift) { body.type = "button"; body.onclick = () => showGiftPreview(gift); }
+        return item;
+      }));
+      return section;
+    }));
+    if (!entries.length) $("newList").textContent = "直近3週間の追加はありません。";
+  }
+
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("mirror-index-theme", theme);
@@ -80,6 +110,7 @@
     card.querySelector("img").onerror = event => event.currentTarget.style.display = "none";
     card.querySelector(".tier-badge").textContent = roman[gift.tier] || gift.tier;
     card.querySelector(".gift-name").textContent = gift.names[0];
+    if (isNew(gift.added)) card.querySelector(".gift-name").insertAdjacentHTML("beforebegin", '<span class="new-badge">NEW</span>');
     card.querySelector(".gift-category").textContent = `${label(gift)}${gift.fusion ? " · 固定合成" : gift.exclusiveTo?.length ? " · パック限定" : ""}`;
     addGiftCardInteractions(card, gift);
     return card;
@@ -320,6 +351,7 @@
   setTheme(localStorage.getItem("mirror-index-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
   renderGifts();
   renderPlan();
+  renderNew();
 
   $("themeToggle").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   $("searchInput").oninput = event => { state.search = event.target.value.trim(); state.limit = 80; renderGifts(); };
@@ -340,6 +372,7 @@
   if ($("mobilePlan")) $("mobilePlan").onclick = () => $("planTitle").scrollIntoView({ behavior: "smooth", block: "start" });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
   window.MIRROR_INDEX = {
+    isNew,
     addGift(id) {
       if (!gifts[id]) return false;
       state.selected.add(id);
