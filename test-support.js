@@ -43,6 +43,8 @@ const pierceSupport = { name: "比較用", support: { condition: "保有", requi
 if (context.window.SUPPORT_RANKING.scoreSupport({ ...solo, physical: ["斬"] }, slashSupport).score <= context.window.SUPPORT_RANKING.scoreSupport({ ...solo, physical: ["斬"] }, pierceSupport).score) throw new Error("単騎人格の攻撃属性をサポート評価に反映できていません");
 const mixedGift = { names: ["一部だけ単騎対応"], effect: "スキル3の攻撃レベル+3、ダメージ量+40%\n他の味方が死亡したなら攻撃レベル増加8" };
 if (!context.window.SUPPORT_RANKING.scoreGift(solo, mixedGift).eligible || context.window.SUPPORT_RANKING.soloUsableEffect(mixedGift.effect).includes("死亡")) throw new Error("単騎で使える部分だけを評価できていません");
+const othersGift = { names: ["他人格専用"], effect: "[比較用 " + (solo.sinner === "ホンル" ? "イサン" : "ホンル") + "専用効果]\n攻撃レベル増加5" };
+if (context.window.SUPPORT_RANKING.scoreGift(solo, othersGift).eligible) throw new Error("他の人格専用の効果を採点しています");
 const allyOnlyGift = { names: ["他者必須"], effect: "他の味方が攻撃したなら攻撃レベル増加5" };
 if (context.window.SUPPORT_RANKING.scoreGift(solo, allyOnlyGift).eligible || context.window.SUPPORT_RANKING.scoreGift(solo, allyOnlyGift).score) throw new Error("他の味方が必要な効果を単騎向けに採点しています");
 if (context.window.SUPPORT_RANKING.giftRecommendations(knifeRyoshu, context.window.GIFT_DATA).some(result => result.gift.names[0] === "心を閉ざす紅い布")) throw new Error("他の味方が必要なギフトが単騎おすすめに含まれています");

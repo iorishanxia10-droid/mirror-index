@@ -27,8 +27,6 @@ function text(html) {
     .replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim();
 }
 
-const key = name => name.normalize("NFKD").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
-
 const [giftPath, packPath, wikiPath] = process.argv.slice(2);
 const eldritch = JSON.parse(await source(giftPath, `${ASSETS}/gifts.json`));
 const themePacks = JSON.parse(await source(packPath, `${ASSETS}/md_theme_packs.json`));
@@ -38,21 +36,52 @@ const wiki = await source(wikiPath, WIKI_URL).catch(error => {
   return null;
 });
 
-// Wiki の各行: ID | 画像(anchor=英語名)+日本語名 | 罪 | ランク | 価格 | 強化 | 効果 | 入手 | キーワード
-const jp = new Map();
-for (const [, row] of (wiki || "").matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
-  const anchor = row.match(/class="anchor" name ="([^"]+)"/)?.[1];
-  const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]);
-  if (!anchor || cells.length < 7 || jp.has(key(anchor))) continue;
-  jp.set(key(anchor), { name: text(cells[1]), effect: text(cells[6]) });
-}
-
-if (wiki !== null && jp.size < 300) throw new Error(`Wiki のギフト表を読み取れません: ${jp.size}件`);
-
 // Wiki で引けないギフトは前回の data.js の日本語を引き継ぐ
 const previous = { window: {} };
 new Function("window", await readFile("data.js", "utf8").catch(() => ""))(previous.window);
 const old = previous.window.GIFT_DATA || {};
+
+// Wiki の各行: 番号 | 画像+日本語名 | 罪 | ランク | 価格 | 強化 | 効果 | 入手 | キーワード
+// Wiki の表記ゆれを揃える（おすすめ判定が文面を読むため）
+const tidy = effect => effect.replace(/【([^】\n]+専用効果)】/g, "[$1]").replace(/(量|威力|レベル)[ \u00a0]+\+/g, "$1+");
+const rows = new Map();
+for (const [, row] of (wiki || "").matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+  const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]);
+  const number = cells.length >= 7 && text(cells[0]);
+  if (!/^(\d+|EX\w+)$/.test(number) || rows.has(number)) continue;
+  rows.set(number, { number, name: text(cells[1]), tier: text(cells[3]).normalize("NFKC"), effect: tidy(text(cells[6])) });
+}
+
+// Wiki には英語名もゲームIDも無く、番号は ID と途中からずれる。そこで日本語名が分かっているギフトを目印にし、
+// 目印に挟まれた残りは、並び順・個数・ランクがすべて合うときだけ対応させる
+const nameKey = name => name.normalize("NFKC").replace(/[\s「」『』・、。,.!?:：]/g, "");
+const romanTier = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" };
+const byName = new Map();
+for (const id of Object.keys(eldritch)) {
+  const name = old[id] && nameKey(old[id].names[0]);
+  if (name) byName.set(name, byName.has(name) ? null : id);
+}
+const jp = new Map();
+for (const row of rows.values()) {
+  row.id = byName.get(nameKey(row.name));
+  if (row.id) jp.set(row.id, row);
+}
+const numbered = [...rows.values()].filter(row => /^\d+$/.test(row.number)).sort((a, b) => a.number - b.number);
+const ids = Object.keys(eldritch).sort((a, b) => a - b);
+let run = [];
+let from = 0;
+for (const row of [...numbered, { id: Infinity }]) {
+  if (!row.id) { run.push(row); continue; }
+  const between = ids.filter(id => Number(id) > from && Number(id) < Number(row.id) && !jp.has(id));
+  if (run.length && run.length === between.length && run.every((item, i) => item.tier === (romanTier[eldritch[between[i]].tier] || eldritch[between[i]].tier))) {
+    run.forEach((item, i) => jp.set(between[i], item));
+  } else if (run.length) {
+    console.log(`::warning::Wiki と対応が取れないギフト: ${run.map(item => `${item.number} ${item.name}`).join(", ")} / 候補ID: ${between.join(", ")}`);
+  }
+  run = [];
+  from = Number(row.id);
+}
+if (wiki !== null && jp.size < 300) throw new Error(`Wiki のギフト表と対応が取れません: ${jp.size}件`);
 
 // 前回の data.js に無かったギフトには、見つけた日(JST)を追加日として残す
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -63,7 +92,7 @@ const missing = [];
 for (const [id, gift] of Object.entries(eldritch)) {
   const enName = gift.names[0];
   const kept = old[id]?.names?.[0] !== old[id]?.enName && old[id];
-  const ja = jp.get(key(enName)) || jp.get(key(gift.srcPath || "")) || (kept && { name: kept.names[0], effect: kept.effect });
+  const ja = jp.get(id) || (kept && { name: kept.names[0], effect: kept.effect });
   if (!ja) missing.push(`${id} ${enName}`);
   gifts[id] = {
     names: [ja?.name || enName],

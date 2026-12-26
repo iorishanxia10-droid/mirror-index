@@ -1,5 +1,5 @@
-const CACHE = "mirror-index-20261226-7";
-const SHELL = ["./", "./index.html", "./styles.css?v=20261226-7", "./data.js?v=20261226-7", "./gift-overrides.js?v=20261226-7", "./support-data.js?v=20261226-7", "./support-ranking.js?v=20261226-7", "./app.js?v=20261226-7", "./starlight.js?v=20261226-7", "./schema-data.js?v=20261226-7", "./schema.js?v=20261226-7", "./mirror.js?v=20261226-7", "./support.js?v=20261226-7", "./manifest.webmanifest", "./icon.svg", "./og.png"];
+const CACHE = "mirror-index-20261226-8";
+const SHELL = ["./", "./index.html", "./styles.css?v=20261226-8", "./data.js?v=20261226-8", "./gift-overrides.js?v=20261226-8", "./support-data.js?v=20261226-8", "./support-ranking.js?v=20261226-8", "./app.js?v=20261226-8", "./starlight.js?v=20261226-8", "./schema-data.js?v=20261226-8", "./schema.js?v=20261226-8", "./mirror.js?v=20261226-8", "./support.js?v=20261226-8", "./manifest.webmanifest", "./icon.svg", "./og.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

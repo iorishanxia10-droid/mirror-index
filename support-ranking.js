@@ -22,6 +22,17 @@
     }).join("\n");
   }
 
+  // 他の人格・囚人専用の段落を、次の専用見出しまで除く
+  const sinnerName = /イサン|ファウスト|ドンキホーテ|良秀|ムルソー|ホンル|ヒースクリフ|イシュメール|ロージャ|シンクレア|ウーティス|グレゴール/;
+  function ownEffect(solo, effect) {
+    let other = false;
+    return effect.split("\n").filter(line => {
+      const header = line.trim().match(/^\[(.+)専用効果\]/)?.[1];
+      if (header) other = sinnerName.test(header) && !(header.includes(solo.sinner) && (header.includes(solo.name) || header.includes("E.G.O")));
+      return !other;
+    }).join("\n");
+  }
+
   function fixedDamageBonus(effect) {
     const values = [...effect.matchAll(/(?:与)?ダメージ量(?:増加)?\+(\d+)(?:\/(\d+))?%/g)].flatMap(match => match.slice(1).filter(Boolean).map(Number));
     return Math.max(0, ...values);
@@ -92,9 +103,9 @@
 
   function scoreGift(solo, gift) {
     const fullEffect = gift.effect || "";
-    const effect = soloUsableEffect(fullEffect);
+    const effect = soloUsableEffect(ownEffect(solo, fullEffect));
     const dedicated = fullEffect.includes(`${solo.name} ${solo.sinner}専用効果`);
-    const hasSoloEffect = effect.split("\n").some(line => line.trim() && !/^(限定ギフト|素材に限定ギフト|合成[:：]|\[.+専用効果\])/.test(line));
+    const hasSoloEffect = effect.split("\n").some(line => line.trim() && !/^(限定ギフト|※イベントマス限定|素材に限定ギフト|合成[:：]|\[.+専用効果\])/.test(line));
     const eligible = !requiresParty(fullEffect) && !resourceFragments.has(gift.names?.[0]) && (hasSoloEffect || dedicated);
     let score = 0;
     const reasons = [];
@@ -117,7 +128,7 @@
       score += 40;
       reasons.push(`${solo.name}専用効果`);
     }
-    if (/\[編成(?:順)?1番人格専用効果\]/.test(effect)) {
+    if (/\[編成順?1番の?人格専用効果\]/.test(effect)) {
       score += 10;
       reasons.push("単騎の編成1番で専用効果が発動");
     }
