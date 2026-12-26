@@ -32,16 +32,22 @@ const key = name => name.normalize("NFKD").toLowerCase().replace(/&/g, "and").re
 const [giftPath, packPath, wikiPath] = process.argv.slice(2);
 const eldritch = JSON.parse(await source(giftPath, `${ASSETS}/gifts.json`));
 const themePacks = JSON.parse(await source(packPath, `${ASSETS}/md_theme_packs.json`));
-const wiki = await source(wikiPath, WIKI_URL);
+// Wiki に拒否された日(403など)は、前回の日本語のまま Eldritch 側だけ更新する
+const wiki = await source(wikiPath, WIKI_URL).catch(error => {
+  console.log(`::warning::Wiki を取得できないため前回の日本語を使います: ${error.message}`);
+  return null;
+});
 
 // Wiki の各行: ID | 画像(anchor=英語名)+日本語名 | 罪 | ランク | 価格 | 強化 | 効果 | 入手 | キーワード
 const jp = new Map();
-for (const [, row] of wiki.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+for (const [, row] of (wiki || "").matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
   const anchor = row.match(/class="anchor" name ="([^"]+)"/)?.[1];
   const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]);
   if (!anchor || cells.length < 7 || jp.has(key(anchor))) continue;
   jp.set(key(anchor), { name: text(cells[1]), effect: text(cells[6]) });
 }
+
+if (wiki !== null && jp.size < 300) throw new Error(`Wiki のギフト表を読み取れません: ${jp.size}件`);
 
 // Wiki で引けないギフトは前回の data.js の日本語を引き継ぐ
 const previous = { window: {} };

@@ -66,8 +66,13 @@ function skill3(row, assetIdentities) {
 }
 
 const [passivePath, identityPath] = process.argv.slice(2);
+// Wiki に拒否された日(403など)は、前回の Wiki 由来データのまま Eldritch 側だけ更新する
+const wikiFailed = error => {
+  console.log(`::warning::Wiki を取得できないため前回のデータを使います: ${error.message}`);
+  return null;
+};
 const [passiveHtml, identityHtml, assetIdentities, assetPassives] = await Promise.all([
-  source(passivePath, PASSIVE_URL), source(identityPath, IDENTITY_URL), source(null, ASSET_IDENTITY_URL).then(JSON.parse), source(null, ASSET_PASSIVE_URL).then(JSON.parse)
+  source(passivePath, PASSIVE_URL).catch(wikiFailed), source(identityPath, IDENTITY_URL).catch(wikiFailed), source(null, ASSET_IDENTITY_URL).then(JSON.parse), source(null, ASSET_PASSIVE_URL).then(JSON.parse)
 ]);
 
 // Wiki 未掲載の新人格は Eldritch Tools の英語サポートパッシブで代用する
@@ -81,15 +86,16 @@ function assetSupport(id) {
     requirements: Object.fromEntries((passive.condition?.requirement || []).map(({ type, value }) => [sinNames[type], value]))
   };
 }
-const supports = new Map(allTableRows(passiveHtml).filter(row => /^\d{4}$/.test(row[0]) && /保有|共鳴/.test(row[5])).map(row => [row[0], {
+const supports = new Map(allTableRows(passiveHtml || "").filter(row => /^\d{4}$/.test(row[0]) && /保有|共鳴/.test(row[5])).map(row => [row[0], {
   name: row[1],
   effect: row[4],
   condition: row[5],
   requirements: Object.fromEntries(sins.map((sin, index) => [sin, parseInt(row[index + 6]) || 0]).filter(([, value]) => value))
 }]));
 
+let previous = [];
 try {
-  const previous = JSON.parse((await readFile("support-data.js", "utf8")).replace(/^window\.IDENTITY_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
+  previous = JSON.parse((await readFile("support-data.js", "utf8")).replace(/^window\.IDENTITY_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
   previous.forEach(identity => { if (identity.support && !supports.has(identity.code)) supports.set(identity.code, identity.support); });
 } catch {}
 
@@ -100,7 +106,7 @@ supports.set("0616", {
   requirements: { "憤怒": 3 }
 });
 
-const identities = tableRows(identityHtml, 0, true).filter(row => /^\d{4}$/.test(row[0])).map(row => {
+const identities = identityHtml === null ? previous.filter(identity => identity.wiki.startsWith("https://wikiwiki.jp/")) : tableRows(identityHtml, 0, true).filter(row => /^\d{4}$/.test(row[0])).map(row => {
   const name = row[2].replace(/\s+/g, " ").trim();
   return ({
   id: String(10000 + Number(row[0])),
