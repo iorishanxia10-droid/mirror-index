@@ -54,7 +54,7 @@
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("mirror-index-theme", theme);
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0e1427" : "#dde4ef";
+    document.querySelector('meta[name="theme-color"]').content = "#120b06";
     $("themeIcon").textContent = theme === "dark" ? "☾" : "☀";
     $("themeLabel").textContent = theme === "dark" ? "ダーク" : "ライト";
   }

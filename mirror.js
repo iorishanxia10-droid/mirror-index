@@ -47,9 +47,10 @@
 
   function drawHero() {
     const newest = [...window.IDENTITY_DATA].sort((a, b) => b.date.localeCompare(a.date)).slice(0, RAYS);
-    const [core, faces] = shatter(VIEW.x, VIEW.y, 1);
+    const [core, faces, ...map] = shatter(VIEW.x, VIEW.y, 1);
     const defs = el("defs", {}, hero);
-    defs.innerHTML = '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1022" stop-opacity=".45"/></linearGradient>';
+    defs.innerHTML = '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#140602" stop-opacity=".45"/></linearGradient>';
+    map.flat().forEach(({ points }) => el("polygon", { points: path(points), class: "map" }, document.getElementById("mapLines")));
     faces.forEach(({ points, tone }, i) => {
       const shape = path(inset(points, 3));
       const xs = points.map(point => point[0]);
@@ -71,19 +72,12 @@
     // スマホのアドレスバーの出入り(高さだけの変化)では描き直さない
     if (innerWidth === drawnWidth) return;
     drawnWidth = innerWidth;
-    const box = hero.getBoundingClientRect();
-    const visible = box.width > 0;
-    const scale = visible ? box.width / VIEW.width : Math.min(1, innerWidth / 900);
-    const x = visible ? box.left + VIEW.x * scale : innerWidth * .82;
-    const y = visible ? box.top + scrollY + VIEW.y * scale : 90;
-    const levels = shatter(x, y, scale);
     glass.replaceChildren();
-    levels.slice(visible ? 2 : 0).flat().forEach(({ points, tone }) => el("polygon", { points: path(points), "fill-opacity": (tone * .5).toFixed(2) }, glass));
+    shatter(innerWidth * .8, 120, Math.min(1, innerWidth / 900)).flat().forEach(({ points, tone }) => el("polygon", { points: path(points), "fill-opacity": (tone * .6).toFixed(2) }, glass));
   }
 
   drawHero();
   drawGlass();
   addEventListener("resize", drawGlass);
-  window.MIRROR_INDEX.redrawGlass = () => { drawnWidth = 0; drawGlass(); };
   hero.parentElement.onclick = () => document.querySelector('[data-tool="new"]').click();
 })();
