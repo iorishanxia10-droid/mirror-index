@@ -117,15 +117,24 @@
 
   $("soloSinner").onchange = chooseSinner;
   $("soloIdentity").onchange = event => render(identities.find(identity => identity.id === event.target.value));
-  document.querySelectorAll(".tool-tab").forEach(button => button.onclick = () => {
-    const tool = button.dataset.tool;
-    $("giftTool").hidden = $("giftMobileNav").hidden = tool !== "gift";
-    $("supportTool").hidden = tool !== "support";
-    $("starTool").hidden = tool !== "star";
-    $("schemaTool").hidden = tool !== "schema";
+
+  const tools = ["gift", "support", "star", "cost", "achievement"];
+  function showTool(tool) {
+    if (!tools.includes(tool)) tool = "gift";
+    tools.forEach(name => $(`${name}Tool`).hidden = name !== tool);
+    $("giftMobileNav").hidden = tool !== "gift";
+    localStorage.setItem("mirror-index-tool", tool);
     document.querySelectorAll(".tool-tab").forEach(tab => {
-      tab.classList.toggle("active", tab === button);
-      tab.setAttribute("aria-pressed", String(tab === button));
+      tab.classList.toggle("active", tab.dataset.tool === tool);
+      tab.setAttribute("aria-pressed", String(tab.dataset.tool === tool));
     });
+  }
+  $("settingsOpen").onclick = () => $("settingsDialog").showModal();
+  $("settingsDialog").onclick = event => { if (event.target === $("settingsDialog")) $("settingsDialog").close(); };
+  document.querySelectorAll(".tool-tab").forEach(button => button.onclick = () => {
+    showTool(button.dataset.tool);
+    $("settingsDialog").close();
+    $(`${button.dataset.tool}Tool`).scrollIntoView();
   });
+  showTool(localStorage.getItem("mirror-index-tool"));
 })();

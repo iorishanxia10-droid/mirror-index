@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261226-2">
+  <link rel="stylesheet" href="styles.css?v=20261226-3">
 </head>
 <body>
   <header class="topbar">
@@ -24,10 +24,7 @@
       <span class="brand-mark" aria-hidden="true">◇</span>
       <span>MIRROR INDEX</span>
     </a>
-    <button id="themeToggle" class="icon-button" type="button" aria-label="表示テーマを切り替える" title="表示テーマを切り替える">
-      <span id="themeIcon" aria-hidden="true">☾</span>
-      <span id="themeLabel">ダーク</span>
-    </button>
+    <button id="settingsOpen" class="icon-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">☰</span><span>設定</span></button>
   </header>
 
   <main id="top">
@@ -43,13 +40,6 @@
         <span id="dataSummary">データ読込中</span>
       </div>
     </section>
-
-    <nav class="tool-tabs" aria-label="ツール切り替え">
-      <button class="tool-tab active" type="button" data-tool="gift" aria-pressed="true">E.G.Oギフト</button>
-      <button class="tool-tab" type="button" data-tool="support" aria-pressed="false">単騎サポート</button>
-      <button class="tool-tab" type="button" data-tool="star" aria-pressed="false">星明かり</button>
-      <button class="tool-tab" type="button" data-tool="schema" aria-pressed="false">スキーマ構築</button>
-    </nav>
 
     <section id="giftTool" class="workspace" aria-label="E.G.Oギフト選択ツール">
       <aside class="filters">
@@ -219,10 +209,9 @@
       </section>
     </section>
 
-    <section id="schemaTool" class="support-tool" aria-label="スキーマ構築の人格コストとアチーブメント" hidden>
-      <aside class="support-picker">
+    <section id="costTool" class="support-results" aria-labelledby="costTitle" hidden>
         <div class="section-head">
-          <div><span class="step">C</span><h2>人格のコスト</h2></div>
+          <div><span class="step">C</span><h2 id="costTitle">スキーマ構築の人格コスト</h2></div>
         </div>
         <p class="support-intro">コストの低い順です。初期編成の4人は、手動編成なら合計6コスト、自動編成なら10コスト（前回の進行度で最大12）まで組めます。</p>
         <label class="search-box"><span class="sr-only">人格名・キーワード・所属で検索</span><span aria-hidden="true">⌕</span><input id="schemaSearch" type="search" autocomplete="off" placeholder="人格名・キーワード・所属で検索"></label>
@@ -232,15 +221,14 @@
         </div>
         <div class="result-meta"><span id="schemaCount" aria-live="polite"></span></div>
         <div id="schemaIdentities" class="schema-list"></div>
-      </aside>
+    </section>
 
-      <section class="support-results" aria-labelledby="schemaTitle">
+    <section id="achievementTool" class="support-results" aria-labelledby="schemaTitle" hidden>
         <div class="section-head">
-          <div><span class="step">A</span><h2 id="schemaTitle">アチーブメント</h2></div>
+          <div><span class="step">A</span><h2 id="schemaTitle">スキーマ構築のアチーブメント</h2></div>
         </div>
         <p class="gift-recommendation-note">日本語は英語版からの独自訳で、ゲーム内の表記とは異なることがあります。ptは「1 / 5 / 10」のように段階があるとき、各段階でもらえる量です。</p>
         <div id="schemaAchievements" class="schema-achievements"></div>
-      </section>
     </section>
 
     <footer>
@@ -257,6 +245,26 @@
     </button>
   </template>
 
+  <dialog id="settingsDialog" class="gift-preview-dialog" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <button class="gift-preview-close" type="submit" aria-label="設定を閉じる">×</button>
+    </form>
+    <h2 id="settingsTitle" class="settings-title">設定</h2>
+    <p class="filter-label">表示する画面</p>
+    <nav class="tool-tabs" aria-label="表示する画面">
+      <button class="tool-tab" type="button" data-tool="gift">E.G.Oギフト</button>
+      <button class="tool-tab" type="button" data-tool="support">単騎サポート</button>
+      <button class="tool-tab" type="button" data-tool="star">星明かり</button>
+      <button class="tool-tab" type="button" data-tool="cost">スキーマ構築：人格コスト</button>
+      <button class="tool-tab" type="button" data-tool="achievement">スキーマ構築：アチーブメント</button>
+    </nav>
+    <p class="filter-label">テーマ</p>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="表示テーマを切り替える" title="表示テーマを切り替える">
+      <span id="themeIcon" aria-hidden="true">☾</span>
+      <span id="themeLabel">ダーク</span>
+    </button>
+  </dialog>
+
   <dialog id="giftPreviewDialog" class="gift-preview-dialog" aria-labelledby="giftPreviewTitle" aria-describedby="giftPreviewEffect">
     <form method="dialog">
       <button class="gift-preview-close" type="submit" aria-label="説明を閉じる">×</button>
@@ -272,14 +280,14 @@
     <p id="giftPreviewEffect" class="gift-preview-effect"></p>
   </dialog>
 
-  <script src="data.js?v=20261226-2"></script>
-  <script src="gift-overrides.js?v=20261226-2"></script>
-  <script src="support-data.js?v=20261226-2"></script>
-  <script src="support-ranking.js?v=20261226-2"></script>
-  <script src="app.js?v=20261226-2"></script>
-  <script src="starlight.js?v=20261226-2"></script>
-  <script src="schema-data.js?v=20261226-2"></script>
-  <script src="schema.js?v=20261226-2"></script>
-  <script src="support.js?v=20261226-2"></script>
+  <script src="data.js?v=20261226-3"></script>
+  <script src="gift-overrides.js?v=20261226-3"></script>
+  <script src="support-data.js?v=20261226-3"></script>
+  <script src="support-ranking.js?v=20261226-3"></script>
+  <script src="app.js?v=20261226-3"></script>
+  <script src="starlight.js?v=20261226-3"></script>
+  <script src="schema-data.js?v=20261226-3"></script>
+  <script src="schema.js?v=20261226-3"></script>
+  <script src="support.js?v=20261226-3"></script>
 </body>
 </html>
