@@ -282,12 +282,12 @@
     const body = detail.querySelector(".detail-body");
     if (gift.fusion && gift.recipes?.length) {
       const heading = document.createElement("h4");
-      heading.textContent = "DIRECT 直接レシピ";
+      heading.textContent = "直接レシピ";
       body.append(heading);
       gift.recipes.forEach((recipe, index) => body.append(recipeRow(recipe, gift, index)));
       const route = routeFor(id);
       const baseHeading = document.createElement("h4");
-      baseHeading.textContent = "BASE 推奨経路の基礎素材";
+      baseHeading.textContent = "推奨経路の基礎素材";
       body.append(baseHeading, materialInline(tally(route.leaves)));
     }
     const effectHeading = document.createElement("h4");
