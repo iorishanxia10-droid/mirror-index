@@ -122,7 +122,8 @@
   function showTool(tool) {
     if (!tools.includes(tool)) tool = "gift";
     tools.forEach(name => $(`${name}Tool`).hidden = name !== tool);
-    $("giftMobileNav").hidden = tool !== "gift";
+    $("giftMobileNav").hidden = $("hero").hidden = tool !== "gift";
+    window.MIRROR_INDEX.redrawGlass();
     localStorage.setItem("mirror-index-tool", tool);
     document.querySelectorAll(".tool-tab").forEach(tab => {
       tab.classList.toggle("active", tab.dataset.tool === tool);

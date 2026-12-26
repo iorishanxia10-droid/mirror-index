@@ -54,6 +54,7 @@
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("mirror-index-theme", theme);
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0e1427" : "#dde4ef";
     $("themeIcon").textContent = theme === "dark" ? "☾" : "☀";
     $("themeLabel").textContent = theme === "dark" ? "ダーク" : "ライト";
   }
@@ -281,16 +282,16 @@
     const body = detail.querySelector(".detail-body");
     if (gift.fusion && gift.recipes?.length) {
       const heading = document.createElement("h4");
-      heading.textContent = "DIRECT RECIPES / 直接レシピ";
+      heading.textContent = "DIRECT 直接レシピ";
       body.append(heading);
       gift.recipes.forEach((recipe, index) => body.append(recipeRow(recipe, gift, index)));
       const route = routeFor(id);
       const baseHeading = document.createElement("h4");
-      baseHeading.textContent = "BASE MATERIALS / 推奨経路の基礎素材";
+      baseHeading.textContent = "BASE 推奨経路の基礎素材";
       body.append(baseHeading, materialInline(tally(route.leaves)));
     }
     const effectHeading = document.createElement("h4");
-    effectHeading.textContent = "EFFECT / 効果";
+    effectHeading.textContent = "効果";
     const effect = document.createElement("div");
     effect.className = "effect";
     effect.textContent = gift.effect;
@@ -346,8 +347,7 @@
   }
 
   buildCategoryFilters();
-  $("giftTotal").textContent = giftList.length;
-  $("dataSummary").textContent = `${giftList.filter(g => g.fusion).length}固定合成 / ${Object.keys(packs).length}パック`;
+  $("dataSummary").textContent = `ギフト${giftList.length}種、固定合成${giftList.filter(g => g.fusion).length}種、テーマパック${Object.keys(packs).length}種から探せます。`;
   setTheme(localStorage.getItem("mirror-index-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
   renderGifts();
   renderPlan();

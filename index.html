@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#111617">
+  <meta name="theme-color" content="#0e1427">
   <meta name="description" content="Limbus Company 鏡ダンジョン用 E.G.Oギフト逆引き・単騎サポートパッシブ推薦ツール">
   <meta property="og:title" content="MIRROR INDEX — E.G.Oギフト逆引き">
   <meta property="og:description" content="E.G.Oギフトの取得経路と、単騎人格に合うサポートパッシブをまとめて確認できます。">
@@ -16,28 +16,26 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261226-4">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261226-5">
 </head>
 <body>
+  <svg id="glass" class="glass" aria-hidden="true"></svg>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="MIRROR INDEX トップへ">
-      <span class="brand-mark" aria-hidden="true">◇</span>
+      <img class="brand-mark" src="icon.svg" alt="">
       <span>MIRROR INDEX</span>
     </a>
     <button id="settingsOpen" class="icon-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">☰</span><span>設定</span></button>
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="pageTitle">
-      <div>
-        <p class="eyebrow">MIRROR DUNGEON / GIFT ROUTE FINDER</p>
-        <h1 id="pageTitle">欲しいギフトから、<br><em>取るべき鏡</em>を割り出す。</h1>
-        <p class="lead">E.G.Oギフトの取得計画と、単騎人格に噛み合う控え囚人のサポートパッシブをひとつの索引で確認できます。</p>
-      </div>
-      <div class="hero-stat" aria-label="収録データ概要">
-        <span class="hero-stat-label">INDEXED GIFTS</span>
-        <strong id="giftTotal">—</strong>
-        <span id="dataSummary">データ読込中</span>
+    <section id="hero" class="hero" aria-labelledby="pageTitle">
+      <button class="mirror-button" type="button" aria-label="最近実装された人格とギフトを見る"><svg id="mirror" viewBox="0 0 520 400" aria-hidden="true"></svg></button>
+      <div class="hero-copy">
+        <h1 id="pageTitle">欲しいギフトから、<br>取るべき鏡を割り出す。</h1>
+        <p id="dataSummary" class="lead">データ読込中</p>
       </div>
     </section>
 
@@ -45,7 +43,6 @@
       <aside class="filters">
         <div class="section-head">
           <div>
-            <span class="step">A</span>
             <h2>ギフトを探す</h2>
           </div>
           <button id="clearFilters" class="text-button" type="button">絞り込み解除</button>
@@ -94,14 +91,12 @@
       <section class="plan" aria-labelledby="planTitle">
         <div class="section-head plan-head">
           <div>
-            <span class="step">B</span>
             <h2 id="planTitle">取得計画</h2>
           </div>
           <button id="clearSelection" class="text-button danger" type="button">選択をすべて外す</button>
         </div>
 
         <div id="emptyPlan" class="empty-plan">
-          <span aria-hidden="true">◇</span>
           <strong>まだギフトが選ばれていません</strong>
           <p>左の一覧から欲しいギフトを選んでください。</p>
         </div>
@@ -117,12 +112,10 @@
 
           <div class="summary-grid">
             <article class="summary-card pack-summary">
-              <span class="summary-kicker">ROUTE</span>
               <h3>狙う限定パック</h3>
               <div id="packSummary"></div>
             </article>
             <article class="summary-card material-summary">
-              <span class="summary-kicker">MATERIAL</span>
               <h3>合成用の基礎素材</h3>
               <div id="materialSummary"></div>
             </article>
@@ -145,7 +138,7 @@
     <section id="supportTool" class="support-tool" aria-label="単騎サポートパッシブ推薦" hidden>
       <aside class="support-picker">
         <div class="section-head">
-          <div><span class="step">S</span><h2>単騎人格を選ぶ</h2></div>
+          <div><h2>単騎人格を選ぶ</h2></div>
         </div>
         <p class="support-intro">出撃する囚人と人格を選ぶと、S3の共鳴色・キーワード・所属を比較し、取るべきギフトと残り11名の控え候補を提案します。</p>
         <div class="solo-selects">
@@ -157,10 +150,9 @@
 
       <section class="support-results" aria-labelledby="supportTitle">
         <div class="section-head">
-          <div><span class="step">R</span><h2 id="supportTitle">おすすめサポート</h2></div>
+          <div><h2 id="supportTitle">おすすめサポート</h2></div>
         </div>
         <div id="supportEmpty" class="empty-plan">
-          <span aria-hidden="true">◇</span>
           <strong>単騎人格を選択してください</strong>
           <p>鏡ギフトの資源供給も含めて、他の囚人の候補を比較します。</p>
         </div>
@@ -171,7 +163,7 @@
             <p class="gift-recommendation-note">キーワード・攻撃タイプ・S3属性・所属専用効果を比較。他の味方の攻撃・死亡が必要な部分は採点せず、単騎で使える効果だけを評価します。</p>
             <div id="soloGiftRecommendations" class="solo-gift-recommendations"></div>
           </section>
-          <div class="support-list-heading"><span class="summary-kicker">SUPPORT PASSIVES</span><h3>控え人格の候補</h3></div>
+          <div class="support-list-heading"><h3>控え人格の候補</h3></div>
           <div id="supportRecommendations" class="support-recommendations"></div>
         </div>
       </section>
@@ -180,7 +172,7 @@
     <section id="starTool" class="support-tool" aria-label="星明かり獲得量計算" hidden>
       <aside class="support-picker">
         <div class="section-head">
-          <div><span class="step">✦</span><h2>クリア条件を入れる</h2></div>
+          <div><h2>クリア条件を入れる</h2></div>
         </div>
         <p class="support-intro">最終クリア時（報酬受け取り時）に獲得できる星明かりを計算します。</p>
         <div class="solo-selects star-form">
@@ -201,7 +193,7 @@
 
       <section class="support-results" aria-labelledby="starTitle">
         <div class="section-head">
-          <div><span class="step">R</span><h2 id="starTitle">獲得する星明かり</h2></div>
+          <div><h2 id="starTitle">獲得する星明かり</h2></div>
         </div>
         <p class="star-total"><strong id="starTotal">0</strong><span id="starNet"></span></p>
         <ul id="starBreakdown" class="star-breakdown"></ul>
@@ -211,7 +203,7 @@
 
     <section id="newTool" class="support-results" aria-labelledby="newTitle" hidden>
       <div class="section-head">
-        <div><span class="step">N</span><h2 id="newTitle">新着</h2></div>
+        <div><h2 id="newTitle">新着</h2></div>
       </div>
       <p class="support-intro">直近3週間に追加された人格とギフトです。人格は実装日、ギフトはこのサイトに載った日で並べています。ギフトはタップで効果を確認できます。</p>
       <div id="newList" class="schema-list"></div>
@@ -219,7 +211,7 @@
 
     <section id="costTool" class="support-results" aria-labelledby="costTitle" hidden>
         <div class="section-head">
-          <div><span class="step">C</span><h2 id="costTitle">スキーマ構築の人格コスト</h2></div>
+          <div><h2 id="costTitle">スキーマ構築の人格コスト</h2></div>
         </div>
         <p class="support-intro">コストの低い順です。初期編成の4人は、手動編成なら合計6コスト、自動編成なら10コスト（前回の進行度で最大12）まで組めます。</p>
         <label class="search-box"><span class="sr-only">人格名・キーワード・所属で検索</span><span aria-hidden="true">⌕</span><input id="schemaSearch" type="search" autocomplete="off" placeholder="人格名・キーワード・所属で検索"></label>
@@ -233,7 +225,7 @@
 
     <section id="achievementTool" class="support-results" aria-labelledby="schemaTitle" hidden>
         <div class="section-head">
-          <div><span class="step">A</span><h2 id="schemaTitle">スキーマ構築のアチーブメント</h2></div>
+          <div><h2 id="schemaTitle">スキーマ構築のアチーブメント</h2></div>
         </div>
         <p class="gift-recommendation-note">日本語は英語版からの独自訳で、ゲーム内の表記とは異なることがあります。ptは「1 / 5 / 10」のように段階があるとき、各段階でもらえる量です。</p>
         <div id="schemaAchievements" class="schema-achievements"></div>
@@ -281,7 +273,6 @@
     <div class="gift-preview-head">
       <img id="giftPreviewImage" alt="">
       <div>
-        <span class="summary-kicker">EFFECT / 効果</span>
         <h3 id="giftPreviewTitle"></h3>
         <p id="giftPreviewMeta"></p>
       </div>
@@ -289,14 +280,15 @@
     <p id="giftPreviewEffect" class="gift-preview-effect"></p>
   </dialog>
 
-  <script src="data.js?v=20261226-4"></script>
-  <script src="gift-overrides.js?v=20261226-4"></script>
-  <script src="support-data.js?v=20261226-4"></script>
-  <script src="support-ranking.js?v=20261226-4"></script>
-  <script src="app.js?v=20261226-4"></script>
-  <script src="starlight.js?v=20261226-4"></script>
-  <script src="schema-data.js?v=20261226-4"></script>
-  <script src="schema.js?v=20261226-4"></script>
-  <script src="support.js?v=20261226-4"></script>
+  <script src="data.js?v=20261226-5"></script>
+  <script src="gift-overrides.js?v=20261226-5"></script>
+  <script src="support-data.js?v=20261226-5"></script>
+  <script src="support-ranking.js?v=20261226-5"></script>
+  <script src="app.js?v=20261226-5"></script>
+  <script src="starlight.js?v=20261226-5"></script>
+  <script src="schema-data.js?v=20261226-5"></script>
+  <script src="schema.js?v=20261226-5"></script>
+  <script src="mirror.js?v=20261226-5"></script>
+  <script src="support.js?v=20261226-5"></script>
 </body>
 </html>
