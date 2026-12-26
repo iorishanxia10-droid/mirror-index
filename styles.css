@@ -282,12 +282,15 @@ footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4r
 .star-breakdown { list-style: none; padding: 0; margin: 0 0 1.4rem; border-top: 1px solid var(--line); }
 .star-breakdown li { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px solid var(--line); }
 .star-mode label { display: flex; align-items: center; gap: .35rem; color: var(--ink); font-size: .85rem; }
-.schema-list { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow-y: auto; border-top: 1px solid var(--line); }
-.schema-list li { display: grid; grid-template-columns: 2rem 44px 1fr; align-items: center; gap: .7rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
-.schema-list img { width: 44px; height: 44px; object-fit: cover; object-position: center 20%; background: var(--surface-2); }
-.schema-list div strong { display: block; font-size: .82rem; }
-.schema-list div span { color: var(--muted); font-size: .68rem; }
-.schema-cost { color: var(--gold); font: 700 1.5rem Consolas, monospace; text-align: center; }
+.schema-list { max-height: 80vh; overflow-y: auto; border-top: 1px solid var(--line); }
+.schema-list h3 { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: .4rem; margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--strong-line); background: var(--paper); font-size: .8rem; }
+.schema-list h3 strong { color: var(--gold); font: 700 1.5rem/1 Consolas, monospace; }
+.schema-list h3 span { margin-left: auto; padding-right: .4rem; color: var(--muted); font-size: .68rem; font-weight: 400; }
+.schema-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: .8rem .5rem; list-style: none; margin: 0; padding: .7rem .4rem 1.1rem 0; }
+.schema-list li { min-width: 0; font-size: .66rem; line-height: 1.35; overflow-wrap: anywhere; }
+.schema-list img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: .3rem; object-fit: cover; object-position: center 20%; background: var(--surface-2); }
+.schema-list li strong { display: block; }
+.schema-list li span { color: var(--muted); }
 .schema-achievements summary { display: flex; align-items: baseline; justify-content: space-between; padding: .7rem 0 .4rem; border-bottom: 1px solid var(--strong-line); cursor: pointer; }
 .schema-achievements summary h3 { margin: 0; font: 700 1rem "Yu Mincho", serif; }
 .schema-achievements summary h3::before { content: "＋ "; color: var(--accent); }
@@ -299,4 +302,4 @@ footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4r
 .schema-achievements small { color: var(--muted); font-size: .68rem; }
 .schema-achievements li > strong { color: var(--gold); white-space: nowrap; }
 .schema-achievements li > strong span { margin-left: .15rem; font-size: .66rem; }
-@media (max-width: 980px) { .schema-list { max-height: 50vh; } }
+@media (max-width: 980px) { .schema-list { max-height: 60vh; } }

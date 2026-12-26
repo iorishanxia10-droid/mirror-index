@@ -17,7 +17,12 @@
     const found = identities.filter(identity => (!sinner || identity.sinner === sinner) && (!cost || String(identity.cost) === cost)
       && `${identity.name} ${identity.sinner} ${identity.keywords.join(" ")} ${identity.affiliations.join(" ")}`.normalize("NFKC").toLowerCase().includes(query));
     $("schemaCount").textContent = `${found.length}人格`;
-    $("schemaIdentities").innerHTML = found.map(identity => `<li><strong class="schema-cost" aria-label="コスト ${identity.cost ?? "不明"}">${identity.cost ?? "?"}</strong><img src="https://limbus-assets.eldritchtools.com/assets/identities/${identity.id}_gacksung_profile.webp" alt="" loading="lazy"><div><strong>${escape(identity.name)}</strong><span>${escape([identity.sinner, ...identity.keywords].join(" · "))}</span></div></li>`).join("");
+    const groups = new Map();
+    for (const identity of found) {
+      const cost = identity.cost ?? "不明";
+      groups.set(cost, [...(groups.get(cost) || []), identity]);
+    }
+    $("schemaIdentities").innerHTML = [...groups].map(([cost, members]) => `<section><h3>コスト <strong>${cost}</strong><span>${members.length}人格</span></h3><ul>${members.map(identity => `<li><img src="https://limbus-assets.eldritchtools.com/assets/identities/${identity.id}_gacksung_profile.webp" alt="" loading="lazy"><strong>${escape(identity.name)}</strong><span>${escape(identity.sinner)}</span></li>`).join("")}</ul></section>`).join("");
   }
 
   $("schemaAchievements").innerHTML = achievements.map(({ name, items }) => {
